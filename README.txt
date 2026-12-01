@@ -4,7 +4,8 @@ Isi paket:
 - index.template.html : sumber halaman (berisi penanda alamat situs untuk pratinjau WhatsApp)
 - index.html          : hasil jadi (dibuat ulang otomatis oleh deploy-github.bat)
 - Mafaza_GP.png       : logo (transparan). Dipakai di kiri atas halaman, ikon tab browser, dan pratinjau WhatsApp
-- deploy-github.bat   : skrip upload ke GitHub dan aktifkan Pages
+- deploy-github.bat   : skrip upload ke GitHub dan aktifkan Pages (untuk repository BARU)
+- update-github.bat   : skrip memperbarui repository yang SUDAH ADA di GitHub
 - .nojekyll           : agar GitHub Pages menayangkan file apa adanya
 
 Cara pakai:
@@ -21,7 +22,8 @@ Pratinjau WhatsApp:
 - WhatsApp menyimpan pratinjau lama. Jika belum berubah, kirim link dengan tambahan ?v=2 di belakangnya.
 - Gambar pratinjau harus bisa dibuka publik, jadi repository harus Public.
 
-Untuk update: ubah index.template.html (bukan index.html), lalu jalankan lagi deploy-github.bat.
+Untuk update repository yang sudah ada: ekstrak zip, klik dua kali update-github.bat, isi username, nama repository, dan branch (biasanya main). Skrip mengunduh repository, menimpa file dengan versi terbaru, membuat index.html, lalu commit dan push. Jika tidak ada perubahan, tidak ada yang di-push.
+Untuk mengubah isi halaman: edit index.template.html (bukan index.html).
 
 
 Catatan versi LKPD SMK Umum:
@@ -33,3 +35,10 @@ Catatan versi LKPD SMK Umum:
 - 30 gaya visual yang disukai remaja (aesthetic notes, anime, webtoon, lo-fi, Y2K, pixel art, social media carousel, startup pitch deck, blueprint, industrial safety, dan lain-lain).
 - Warna abu-abu diganti glow cyan datar (tanpa bayangan atau blur cahaya); teks pada tombol memakai warna gelap agar kontras.
 - Menambah topik atau mapel: ubah tabel SB di index.template.html. Topik dipisah |, ~n memilih profil aktivitas ke-n, ~KODE KODE KODE KODE menentukan aktivitas langsung.
+
+Fitur versi terbaru:
+- Semua pilihan kosong saat halaman dibuka.
+- Materi Sumber: unggah DOCX, PDF, atau TXT (atau tempel teks). DOCX dan TXT dibaca langsung di browser; PDF memakai pustaka pdf.js dari cdnjs sehingga perlu internet. Sekitar 3.000 karakter pertama disisipkan ke prompt, atau pilih "melampirkan file langsung ke AI".
+- Centang "Jenis Aktivitas Rekomendasi AI" dan "Pengaturan Halaman Rekomendasi AI": aturan lokal di browser (bukan AI sungguhan) yang memilihkan aktivitas, jumlah, gaya, dan jumlah halaman sesuai paket, mapel, topik, kelas, dan materi. Mengubah pilihan sendiri melepas centang; membatalkan centang mengosongkan pilihan di panel itu.
+- Angka di kanan tiap aktivitas = jumlah bagian aktivitas. Jumlah halaman membagi seluruh bagian ke N halaman (kosong = 1 bagian per halaman; maksimal sama dengan jumlah bagian).
+- Kunci jawaban dibuat dari gambar halaman isi yang sudah jadi (lampirkan ke AI bersama prompt kunci), satu halaman kunci untuk tiap 3 halaman isi.
